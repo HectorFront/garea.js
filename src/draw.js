@@ -42,8 +42,8 @@ export class Draw {
         this.#canvas = canvas;
         this.#context = context;
         this.#resolution = {
-            width: this.#canvas.offsetWidth,
-            height: this.#canvas.offsetHeight
+            width: Math.round(this.#canvas.offsetWidth),
+            height: Math.round(this.#canvas.offsetHeight)
         }
     }
 
@@ -122,7 +122,7 @@ export class Draw {
         this.#points = {};
         points.forEach((point, index) => {
             this.#drags[`p${index + 1}`] = false;
-            this.#points[`p${index + 1}`] = point;
+            this.#points[`p${index + 1}`] = { x: Math.round(point.x), y: Math.round(point.y) };
         });
         return this;
     }
@@ -131,20 +131,20 @@ export class Draw {
         if(this.#points) return;
         if (this.#config.type === 'line') {
             this.setPoints([
-                { x: this.#resolution.width * .25, y: this.#resolution.height / 2 },
-                { x: this.#resolution.width * .75, y: this.#resolution.height / 2 }
+                { x: Math.round(this.#resolution.width * .25), y: Math.round(this.#resolution.height / 2) },
+                { x: Math.round(this.#resolution.width * .75), y: Math.round(this.#resolution.height / 2) }
             ]);
         }
         if (this.#config.type === 'area') {
             this.setPoints([
                 { x: this.#config.margin, y: this.#config.margin },
-                { x: (this.#resolution.width - this.#config.margin) / 2, y: this.#config.margin },
+                { x: Math.round((this.#resolution.width - this.#config.margin) / 2), y: this.#config.margin },
                 { x: this.#resolution.width - this.#config.margin, y: this.#config.margin },
-                { x: this.#resolution.width - this.#config.margin, y: (this.#resolution.height - this.#config.margin) / 2 },
+                { x: this.#resolution.width - this.#config.margin, y: Math.round((this.#resolution.height - this.#config.margin) / 2) },
                 { x: this.#resolution.width - this.#config.margin, y: this.#resolution.height - this.#config.margin },
-                { x: (this.#resolution.width - this.#config.margin) / 2, y: this.#resolution.height - this.#config.margin },
+                { x: Math.round((this.#resolution.width - this.#config.margin) / 2), y: this.#resolution.height - this.#config.margin },
                 { x: this.#config.margin, y: this.#resolution.height - this.#config.margin },
-                { x: this.#config.margin, y: (this.#resolution.height - this.#config.margin) / 2 }
+                { x: this.#config.margin, y: Math.round((this.#resolution.height - this.#config.margin) / 2) }
             ]);
         }
     }
@@ -216,8 +216,8 @@ export class Draw {
 
     #getPosition(event) {
         const rect = this.#canvas.getBoundingClientRect();
-        const x = Math.max(this.#config.radius, Math.min(event.clientX - rect.left, this.#resolution.width - this.#config.radius));
-        const y = Math.max(this.#config.radius, Math.min(event.clientY - rect.top, this.#resolution.height - this.#config.radius));
+        const x = Math.round(Math.max(this.#config.radius, Math.min(event.clientX - rect.left, this.#resolution.width - this.#config.radius)));
+        const y = Math.round(Math.max(this.#config.radius, Math.min(event.clientY - rect.top, this.#resolution.height - this.#config.radius)));
         return { x, y };
     }
 
@@ -280,11 +280,11 @@ export class Draw {
             const clampedDy = Math.max(this.#config.radius - minY, Math.min(dy, this.#resolution.height - this.#config.radius - maxY));
             for (let point in this.#points) {
                 this.#points[point] = {
-                    x: this.#points[point].x + clampedDx,
-                    y: this.#points[point].y + clampedDy
+                    x: Math.round(this.#points[point].x + clampedDx),
+                    y: Math.round(this.#points[point].y + clampedDy)
                 };
             }
-            this.#dragStart = { x: this.#dragStart.x + clampedDx, y: this.#dragStart.y + clampedDy };
+            this.#dragStart = { x: Math.round(this.#dragStart.x + clampedDx), y: Math.round(this.#dragStart.y + clampedDy) };
             this.#recreate();
             return;
         }

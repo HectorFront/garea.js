@@ -1,11 +1,6 @@
-<img src="./logo.png" width="200" height="auto">
+<img src="./logo_garea_white.png" width="200" height="auto">
 
 > A simple selection of area in JavaScript
-
-![Version](https://img.shields.io/github/package-json/v/giovanesantossilva/garea.js)
-![Project Size](https://img.shields.io/bundlephobia/min/garea.js@latest) 
-![Dependencies](https://img.shields.io/github/languages/top/giovanesantossilva/garea.js) 
-![Licence](https://img.shields.io/github/license/giovanesantossilva/garea.js)
 
 <img src="./preview.png" width="500" height="auto">
 
