@@ -31,11 +31,11 @@ dist/
 ### Installation
  
 ```shell
-npm install garea.js
+npm install @fullcam/garea-crop
 ```
 or
 ```shell
-yarn add garea.js
+yarn add @fullcam/garea-crop
 ```
 
 In browser:
@@ -77,7 +77,7 @@ new Core(idCanvas);
 
 With js example:
 ```js
-import { Core as Manager } from 'garea.js';
+import { Core as Manager } from '@fullcam/garea-crop';
 
 const manager = new Manager('crop');
 manager.addDraw('area');
@@ -306,14 +306,3 @@ area.onListener('onchange', () => {});
       - `'onchange'`: when the value of some of the points changes
       - `'onmousedown'`: when you click on one of the points
       - `'onmouseup'`: when you release the clicked point
-      
-
-## Development
-
-
-
-## License
-
----
-
-[MIT](https://opensource.org/licenses/MIT) © [Giovane Santos](https://giovanesantossilva.github.io/) e [Hector Silva](https://hectorfront.github.io)

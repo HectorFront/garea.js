@@ -1,21 +1,25 @@
-The MIT License (MIT)
+CONTRATO DE LICENÇA DE USUÁRIO FINAL (EULA) - USO INTERNO E PROPRIETÁRIO
 
-Copyright 2021 Giovane Santos
+Copyright (c) 2026 Fulltime Gestora de Dados. Todos os direitos reservados.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Este Contrato de Licença de Usuário Final ("EULA") é um acordo legal entre você (colaborador, desenvolvedor ou usuário autorizado) e a Fulltime Gestora de Dados para o uso exclusivo do software e código-fonte contidos neste repositório.
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+1. Concessão de Licença
+Esta licença rege o uso do software e de todo o código-fonte contido neste repositório do GitLab. O uso deste software é concedido de forma exclusiva, não transferível, revogável e limitada à equipe do projeto FullCam, para fins estritamente operacionais e comerciais internos da Fulltime Gestora de Dados.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+2. Restrições de Uso e Não-Distribuição
+É expressamente proibido a qualquer usuário, colaborador ou terceiro:
+- Distribuir: Copiar, compartilhar, publicar, sublicenciar, alugar ou transferir o código-fonte, binários ou qualquer parte deste software para indivíduos ou entidades fora da empresa.
+- Uso Pessoal ou Externo: Utilizar este software para projetos pessoais, comerciais externos ou em benefício de terceiros que não a Fulltime Gestora de Dados.
+- Engenharia Reversa: Descompilar, fazer engenharia reversa ou tentar extrair o código-fonte de partes protegidas para fins externos.
+
+3. Propriedade Intelectual
+Todos os direitos de propriedade intelectual, patentes, segredos comerciais e direitos autorais sobre este software pertencem exclusivamente à Fulltime Gestora de Dados. A inclusão ou contribuição de código por membros da equipe não transfere nenhum direito de propriedade aos indivíduos, sendo considerado trabalho sob encomenda (work-for-hire).
+
+4. Confidencialidade
+O código-fonte e a lógica deste software são considerados informações confidenciais e segredos de negócio da empresa. O acesso não autorizado ou o vazamento dessas informações sujeitará o responsável às sanções administrativas, civis e penais cabíveis, além de rescisão por justa causa contratual.
+
+5. Rescisão
+Esta licença e o direito de uso revogam-se automaticamente caso o colaborador deixe de fazer parte da equipe do projeto FullCam ou encerre seu vínculo profissional com a Fulltime Gestora de Dados. Neste caso, qualquer cópia local ou em dispositivos pessoais deverá ser imediatamente destruída.
+
+AVISO: ESTE SOFTWARE É DISPONIBILIZADO "COMO ESTÁ", APENAS PARA FINS INTERNOS. A EMPRESA NÃO SE RESPONSABILIZA POR DANOS DECORRENTES DO USO INDEVIDO OU FORA DO ESCOPO PREVISTO NESTES TERMOS.
