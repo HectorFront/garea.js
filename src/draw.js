@@ -112,8 +112,8 @@ export class Draw {
     }
 
     setPoints(points) {
-        if (this.#config.type === 'line' && points.length > 2) {
-            throw new DrawError('Line type must have only two points');
+        if (this.#config.type === 'line' && points.length > 6) {
+            throw new DrawError('Line type must have at most six points');
         }
         if (this.#config.type === 'area' && points.length < 3) {
             throw new DrawError('Area type must have three points or more');
@@ -130,9 +130,15 @@ export class Draw {
     #validatePoints() {
         if(this.#points) return;
         if (this.#config.type === 'line') {
+            const w = this.#resolution.width;
+            const h = this.#resolution.height;
             this.setPoints([
-                { x: Math.round(this.#resolution.width * .25), y: Math.round(this.#resolution.height / 2) },
-                { x: Math.round(this.#resolution.width * .75), y: Math.round(this.#resolution.height / 2) }
+                { x: Math.round(w * .1), y: Math.round(h / 2) },
+                { x: Math.round(w * .26), y: Math.round(h / 2) },
+                { x: Math.round(w * .42), y: Math.round(h / 2) },
+                { x: Math.round(w * .58), y: Math.round(h / 2) },
+                { x: Math.round(w * .74), y: Math.round(h / 2) },
+                { x: Math.round(w * .9), y: Math.round(h / 2) },
             ]);
         }
         if (this.#config.type === 'area') {
@@ -184,17 +190,32 @@ export class Draw {
         this.#context.closePath();
     }
 
+    #drawLine() {
+        this.#context.beginPath();
+        const pts = Object.values(this.#points);
+        this.#context.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+            this.#context.lineTo(pts[i].x, pts[i].y);
+        }
+        this.#context.stroke();
+    }
+
     #createArea() {
         this.#context.globalCompositeOperation = 'source-over';
         this.#context.fillStyle = this.#colors.area;
         this.#context.strokeStyle = this.#colors.stroke;
         this.#context.lineWidth = this.#config.stroke;
-        this.#drawArea();
-        this.#context.stroke();
-        this.#context.fill();
+        if (this.#config.type === 'line') {
+            this.#drawLine();
+        } else {
+            this.#drawArea();
+            this.#context.stroke();
+            this.#context.fill();
+        }
     }
 
     #clearArea() {
+        if (this.#config.type === 'line') return;
         this.#context.globalCompositeOperation = 'destination-out';
         this.#drawArea();
         this.#context.fill();

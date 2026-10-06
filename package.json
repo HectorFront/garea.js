@@ -1,7 +1,7 @@
 {
     "name": "@fullcam/garea-crop",
     "title": "Garea.js",
-    "version": "1.0.1",
+    "version": "1.1.1",
     "description": "A simple selection of area in JavaScript",
     "author": "Hector Rodrigues da Silva <hectddos103@gmail.com>",
     "license": "MIT",
