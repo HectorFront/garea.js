@@ -112,8 +112,8 @@ export class Draw {
     }
 
     setPoints(points) {
-        if (this.#config.type === 'line' && points.length > 6) {
-            throw new DrawError('Line type must have at most six points');
+        if (this.#config.type === 'line' && points.length > 8) {
+            throw new DrawError('Line type must have at most eight points');
         }
         if (this.#config.type === 'area' && points.length < 3) {
             throw new DrawError('Area type must have three points or more');
@@ -133,12 +133,14 @@ export class Draw {
             const w = this.#resolution.width;
             const h = this.#resolution.height;
             this.setPoints([
-                { x: Math.round(w * .1), y: Math.round(h / 2) },
-                { x: Math.round(w * .26), y: Math.round(h / 2) },
-                { x: Math.round(w * .42), y: Math.round(h / 2) },
-                { x: Math.round(w * .58), y: Math.round(h / 2) },
-                { x: Math.round(w * .74), y: Math.round(h / 2) },
-                { x: Math.round(w * .9), y: Math.round(h / 2) },
+                { x: Math.round(w * .1),   y: Math.round(h / 2) },
+                { x: Math.round(w * .214), y: Math.round(h / 2) },
+                { x: Math.round(w * .329), y: Math.round(h / 2) },
+                { x: Math.round(w * .443), y: Math.round(h / 2) },
+                { x: Math.round(w * .557), y: Math.round(h / 2) },
+                { x: Math.round(w * .671), y: Math.round(h / 2) },
+                { x: Math.round(w * .786), y: Math.round(h / 2) },
+                { x: Math.round(w * .9),   y: Math.round(h / 2) },
             ]);
         }
         if (this.#config.type === 'area') {
